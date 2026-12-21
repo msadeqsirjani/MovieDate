@@ -1,16 +1,18 @@
 import { Show, For, createSignal } from 'solid-js';
-import { Plus, ChevronRight, Trash2 } from 'lucide-solid';
-import { time, User } from '../api';
+import { Plus, ChevronRight, Pencil, Trash2 } from 'lucide-solid';
+import { Room, time, User } from '../api';
 import { AppState } from '../state/appState';
 import { LibraryDrawer } from '../components/library/LibraryDrawer';
 import { LibraryButton } from '../components/library/LibraryButton';
 import { Poster } from '../components/library/MovieList';
+import { RenameDateDialog } from '../components/room/RenameDateDialog';
 
 export function HomePage(props: { account: User; model: AppState }) {
   const { rooms, media, imports, setShowNew, openRoom, setDeleteId, setDateToRemove, redeem, busy } =
     props.model;
   const [libraryOpen, setLibraryOpen] = createSignal(false);
   const [code, setCode] = createSignal('');
+  const [renaming, setRenaming] = createSignal<Room>();
   const when = (seconds: number) =>
     new Date(seconds * 1000).toLocaleString(undefined, {
       weekday: 'short',
@@ -86,6 +88,14 @@ export function HomePage(props: { account: User; model: AppState }) {
                     <ChevronRight class="resume" size={18} />
                   </button>
                   <button
+                    class="icon-button date-rename"
+                    title="Rename date"
+                    aria-label={`Rename ${date.title}`}
+                    onClick={() => setRenaming(date)}
+                  >
+                    <Pencil size={16} />
+                  </button>
+                  <button
                     class="icon-button date-delete"
                     title={date.owner === props.account.id ? 'Delete date' : 'Remove date'}
                     aria-label={`${date.owner === props.account.id ? 'Delete' : 'Remove'} ${date.title}`}
@@ -99,6 +109,16 @@ export function HomePage(props: { account: User; model: AppState }) {
           </div>
         </Show>
       </section>
+      <Show when={renaming()}>
+        {(date) => (
+          <RenameDateDialog
+            id={date().id}
+            title={date().title}
+            close={() => setRenaming(undefined)}
+            renamed={() => void props.model.refresh()}
+          />
+        )}
+      </Show>
       <Show when={libraryOpen()}>
         <LibraryDrawer
           user={props.account}

@@ -16,6 +16,7 @@ import { createRoomFeed } from '../state/roomFeed';
 import { PanelTab, RoomPanel } from '../components/room/tools/DateToolsDrawer';
 import { ReactionPicker, ReactionStream } from '../components/room/tools/Reactions';
 import { QuickChat } from '../components/room/QuickChat';
+import { RenameDateDialog } from '../components/room/RenameDateDialog';
 import { CallBubbles } from '../components/room/CallBubbles';
 import { callSupported, callUnavailableReason, createCall } from '../state/call';
 
@@ -50,6 +51,8 @@ export function RoomView(props: {
   const [libraryOpen, setLibraryOpen] = createSignal(false);
   const [panel, setPanel] = createSignal<PanelTab>();
   const [quickChat, setQuickChat] = createSignal(false);
+  const [renaming, setRenaming] = createSignal(false);
+  const [title, setTitle] = createSignal(props.details.room.title);
   const [members, setMembers] = createSignal(props.details.members);
   const [endConfirm, setEndConfirm] = createSignal(false);
   const state = session.state;
@@ -91,7 +94,10 @@ export function RoomView(props: {
   async function refreshMembers() {
     try {
       const details = await api<RoomDetails>(`/rooms/${props.details.room.id}`);
-      if (active) setMembers(details.members);
+      if (active) {
+        setMembers(details.members);
+        setTitle(details.room.title);
+      }
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 404) dateClosed();
       else if (active && error instanceof ApiRequestError && error.status === 401) props.signedOut();
@@ -148,7 +154,7 @@ export function RoomView(props: {
           <ArrowLeft size={21} />
         </button>
         <div class="room-title-text">
-          <h1>{props.details.room.title}</h1>
+          <h1>{title()}</h1>
           <Show when={state().media_id}>
             <p title={current()?.title}>{current()?.title || 'Loading movie…'}</p>
           </Show>
@@ -203,7 +209,7 @@ export function RoomView(props: {
           <RoomPanel
             tab={tab()}
             roomId={props.details.room.id}
-            roomTitle={props.details.room.title}
+            roomTitle={title()}
             expiresAt={props.details.room.expires_at}
             owner={props.details.room.owner}
             user={props.user}
@@ -227,6 +233,7 @@ export function RoomView(props: {
         <RoomOptions
           session={session}
           remove={() => void selectMovie(null)}
+          rename={() => setRenaming(true)}
           end={() => setEndConfirm(true)}
           settings={() => props.settings(session)}
           tools={() => setPanel('plan')}
@@ -281,6 +288,17 @@ export function RoomView(props: {
           select={selectMovie}
           remove={props.remove}
           close={() => setLibraryOpen(false)}
+        />
+      </Show>
+      <Show when={renaming()}>
+        <RenameDateDialog
+          id={props.details.room.id}
+          title={title()}
+          close={() => setRenaming(false)}
+          renamed={(next) => {
+            setTitle(next);
+            void props.refresh();
+          }}
         />
       </Show>
       <Show when={endConfirm()}>

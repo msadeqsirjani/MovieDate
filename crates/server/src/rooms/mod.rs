@@ -15,7 +15,7 @@ pub use actor::{RoomHandle, checkpoint_all};
 pub use invites::{invite, redeem};
 pub(crate) use removal::leave_all;
 pub use removal::remove;
-pub use routes::{create, get_room, list, select_media};
+pub use routes::{create, get_room, list, rename, select_media};
 pub(crate) use selection::clear_media_selections;
 pub use socket::websocket;
 pub use tools::{

@@ -96,7 +96,12 @@ pub fn router(app: App) -> Router {
         .route("/auth/password", post(auth::change_password))
         .route("/auth/account", delete(auth::delete_account))
         .route("/rooms", get(rooms::list).post(rooms::create))
-        .route("/rooms/{id}", get(rooms::get_room).delete(rooms::remove))
+        .route(
+            "/rooms/{id}",
+            get(rooms::get_room)
+                .delete(rooms::remove)
+                .patch(rooms::rename),
+        )
         .route("/rooms/{id}/invites", post(rooms::invite))
         .route("/invites/redeem", post(rooms::redeem))
         .route("/rooms/{id}/media", post(rooms::select_media))

@@ -100,3 +100,29 @@ pub async fn select_media(
         .map_err(ApiError::internal)?;
     Ok(Json(rx.await.map_err(ApiError::internal)??))
 }
+
+#[derive(Deserialize)]
+pub struct RenameRoom {
+    title: String,
+}
+pub async fn rename(
+    State(app): State<App>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(body): Json<RenameRoom>,
+) -> ApiResult<StatusCode> {
+    let user = auth::user(&app, &headers).await?;
+    record(&app, &user.id, &id).await?;
+    let title = body.title.trim();
+    if title.is_empty() || title.chars().count() > 80 || title.chars().any(char::is_control) {
+        return Err(ApiError::bad("Enter a date name up to 80 characters."));
+    }
+    sqlx::query("UPDATE rooms SET title=?, updated_at=unixepoch() WHERE id=? AND EXISTS(SELECT 1 FROM members WHERE room_id=? AND user_id=?)")
+        .bind(title)
+        .bind(&id)
+        .bind(&id)
+        .bind(&user.id)
+        .execute(&app.db)
+        .await?;
+    Ok(StatusCode::NO_CONTENT)
+}

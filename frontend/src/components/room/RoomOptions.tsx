@@ -1,10 +1,21 @@
 import { createSignal, onCleanup, Show } from 'solid-js';
-import { Ellipsis, Film, Play, CircleStop, Settings, CalendarDays, Bookmark, Users } from 'lucide-solid';
+import {
+  Pencil,
+  Ellipsis,
+  Film,
+  Play,
+  CircleStop,
+  Settings,
+  CalendarDays,
+  Bookmark,
+  Users,
+} from 'lucide-solid';
 import { Session } from '../../sync';
 
 export function RoomOptions(props: {
   session: Session;
   remove: () => void;
+  rename: () => void;
   end: () => void;
   settings: () => void;
   tools: () => void;
@@ -64,6 +75,9 @@ export function RoomOptions(props: {
             onClick={() => run(() => props.session.command({ action: 'countdown' }))}
           >
             <Play size={16} /> Start countdown
+          </button>
+          <button onClick={() => run(props.rename)}>
+            <Pencil size={16} /> Rename date
           </button>
           <button disabled={!state().media_id} onClick={() => run(props.remove)}>
             <Film size={16} /> Remove movie
