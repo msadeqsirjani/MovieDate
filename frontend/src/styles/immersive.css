@@ -1,0 +1,108 @@
+.cinema-main:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.player-shell.immersive {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  z-index: 80;
+  background: #000;
+}
+@media (orientation: portrait) {
+  .player-shell.immersive[data-orientation='landscape'] {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+@media (orientation: landscape) {
+  .player-shell.immersive[data-orientation='portrait'] {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 100dvh;
+    height: 100dvw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}
+.player-controls .orientation-control {
+  width: 44px;
+  height: 44px;
+}
+.landscape-icon {
+  transform: rotate(90deg);
+}
+@container player (max-width: 475px) {
+  .player-controls {
+    padding: 24px 10px max(17px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .timeline {
+    gap: 8px;
+  }
+  .controls-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+  .control-group {
+    gap: 2px;
+    justify-content: center;
+  }
+  .control-group.personal {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .player-controls .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .play-button {
+    width: 48px;
+    height: 48px;
+  }
+  .speed-label select {
+    width: 58px;
+    padding: 3px;
+  }
+  .volume-slider {
+    width: 40px;
+    flex: 0 1 40px !important;
+  }
+  .pending-text {
+    display: none;
+  }
+}
+
+/* Narrow players keep every control on one line with 44px targets. */
+@container player (max-width: 475px) {
+  .player-controls .controls-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .player-controls .control-group,
+  .player-controls .control-group.personal {
+    width: auto;
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .player-controls .volume-slider,
+  .player-controls .pending-text {
+    display: none;
+  }
+  .fullscreen-extra {
+    gap: 0;
+  }
+}
+@container player (max-width: 359px) {
+  .player-controls .skip-button {
+    display: none;
+  }
+}

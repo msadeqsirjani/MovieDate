@@ -1,0 +1,110 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: #000a;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+.modal {
+  background: #1b1c20;
+  border: 1px solid #36383d;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  animation: modal-in 0.28s var(--ease-out) both;
+  width: min(100%, 460px);
+  box-shadow: 0 20px 60px #0008;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.modal h2 {
+  font-family: inherit;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+.modal p {
+  font-size: var(--text-md);
+}
+.modal-form {
+  display: grid;
+  gap: 14px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.settings-section + .settings-section {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.settings-section h3 {
+  font-size: var(--text-lg);
+  margin-bottom: 10px;
+}
+.settings-section p {
+  margin: 9px 0;
+  font-size: var(--text-sm);
+}
+.setting-row {
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.setting-row > span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.setting-row small {
+  line-height: 1.5;
+  font-weight: var(--weight-regular);
+}
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.account-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-md);
+}
+.toast {
+  position: fixed;
+  z-index: 65;
+  right: 24px;
+  top: max(82px, calc(env(safe-area-inset-top) + 70px));
+  max-width: min(430px, calc(100% - 48px));
+  background: #242528;
+  color: #f0f0f1;
+  border: 1px solid #57595e;
+  border-radius: var(--radius-md);
+  padding: 9px 10px 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--text-md);
+  box-shadow: 0 10px 38px #0009;
+}

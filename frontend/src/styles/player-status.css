@@ -1,0 +1,58 @@
+.screen-status {
+  position: absolute;
+  top: 19px;
+  right: 22px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: #151618dd;
+  color: #e0e0e1;
+  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffffff22;
+}
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+.player-notice {
+  position: absolute;
+  background: #161719f5;
+  border: 1px solid #414347;
+  padding: 23px;
+  border-radius: var(--radius-md);
+  max-width: min(360px, 90%);
+  text-align: center;
+}
+.player-notice p {
+  margin-bottom: 15px;
+  font-size: var(--text-md);
+}
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #08090ac9;
+  color: #efece5;
+}
+.countdown span {
+  font-size: 92px;
+  line-height: 1;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+.countdown small {
+  font-size: var(--text-md);
+  color: var(--muted);
+}

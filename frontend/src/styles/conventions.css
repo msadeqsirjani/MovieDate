@@ -1,0 +1,458 @@
+/*
+ * Shared conventions applied to every page and component. Loaded last.
+ * Documented in docs/DESIGN.md. Change tokens in base.css, not values here.
+ */
+
+/* Typography: one family, six sizes, three weights. */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-ui);
+}
+body {
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+}
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+.modal h2,
+.side-sheet-header h2,
+.room-panel-header h2,
+.drawer-header h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+.section-title,
+.empty-dates h2,
+.empty-screen h2 {
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.01em;
+}
+/* Small uppercase section labels share one look. */
+.panel-label,
+.panel-eyebrow,
+.sheet-label,
+.settings-section h3,
+.library-list-label,
+.dialog-label {
+  margin: var(--space-6) 0 var(--space-2);
+  color: var(--pink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0.06em;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+}
+.panel-label:first-child,
+.sheet-label:first-child,
+.settings-section h3:first-child {
+  margin-top: 0;
+}
+.muted,
+small,
+.dialog-description,
+.dialog-text,
+.import-hint,
+.tool-empty,
+.sheet-footnote {
+  color: var(--muted);
+}
+.dialog-description,
+.dialog-text,
+.import-hint,
+.tool-empty {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* Buttons: four kinds. Filled pink (primary), outlined (secondary),
+ * text, and round icon. All share height, radius, size and weight. */
+.button,
+.tonal-button,
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-md);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.button:active:not(:disabled),
+.tonal-button:active:not(:disabled),
+.outline-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.button.primary,
+.tonal-button {
+  border: 1px solid transparent;
+  background: var(--pink);
+  color: var(--pink-ink);
+}
+.button.primary:hover:not(:disabled),
+.tonal-button:hover:not(:disabled) {
+  background: #f8bfd5;
+}
+.button.secondary,
+.outline-button {
+  border: 1px solid #45474c;
+  background: transparent;
+  color: var(--ink);
+}
+.button.secondary:hover:not(:disabled),
+.outline-button:hover:not(:disabled) {
+  border-color: var(--pink-line);
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+.button.compact {
+  min-height: var(--control-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.link-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-sm);
+  padding: 0 var(--space-1);
+  background: transparent;
+  color: var(--pink);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+.link-button:hover,
+.text-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.icon-button,
+.row-icon,
+.dialog-close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.icon-button:hover:not(:disabled),
+.row-icon:hover:not(:disabled),
+.dialog-close:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+@media (pointer: coarse) {
+  .icon-button,
+  .row-icon,
+  .dialog-close {
+    width: var(--control-md);
+    height: var(--control-md);
+  }
+}
+
+/* Inputs share height, radius, text size and focus ring. */
+input:not([type='range']):not([type='checkbox']):not([type='file']),
+textarea {
+  min-height: var(--control-md);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-lg);
+}
+
+/* Default spacing: containers breathe with 24px padding, 16px gaps. */
+.modal {
+  padding: var(--space-6);
+}
+.modal-head,
+.side-sheet-header,
+.room-panel-header {
+  margin-bottom: var(--space-2);
+}
+.side-sheet-header,
+.room-panel-header {
+  padding: var(--space-5) var(--space-4) var(--space-2) var(--space-6);
+}
+.side-sheet-body,
+.room-panel-body {
+  padding: var(--space-2) var(--space-6) var(--space-6);
+}
+.modal-form {
+  gap: var(--space-4);
+}
+.modal-actions {
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+.settings-section {
+  padding: var(--space-5) 0;
+}
+.job-row,
+.schedule-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+.list-row,
+.person-row {
+  min-height: var(--control-lg);
+}
+.chip {
+  min-height: var(--control-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.home-layout {
+  padding-block: var(--space-10);
+}
+
+@media (max-width: 640px) {
+  .modal {
+    padding: var(--space-6) var(--space-5) max(var(--space-5), env(safe-area-inset-bottom));
+  }
+  .side-sheet-body,
+  .room-panel-body {
+    padding: var(--space-2) var(--space-5) max(var(--space-6), env(safe-area-inset-bottom));
+  }
+  .home-layout {
+    padding: var(--space-8) var(--space-5);
+  }
+  h1 {
+    font-size: var(--text-2xl);
+  }
+}
+
+/* Settings lists: Google-account style rows. */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+}
+.profile-card .avatar {
+  width: 44px;
+  height: 44px;
+  font-size: var(--text-lg);
+}
+.profile-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.profile-text strong {
+  overflow: hidden;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.profile-text small {
+  font-size: var(--text-sm);
+}
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.settings-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+.settings-item + .settings-item {
+  border-top: 1px solid var(--line);
+}
+.settings-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.settings-item-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--pink);
+  flex-shrink: 0;
+}
+.settings-item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.settings-item-text strong {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+}
+.settings-item-text small {
+  font-size: var(--text-sm);
+}
+.settings-item-chevron {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.settings-item.danger .settings-item-icon {
+  background: rgba(243, 160, 160, 0.12);
+  color: var(--danger);
+}
+.settings-item.danger strong {
+  color: var(--danger);
+}
+.settings-note {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: rgba(134, 199, 163, 0.1);
+  color: var(--green);
+  font-size: var(--text-sm);
+}
+
+/* Password dialogs */
+.password-field {
+  position: relative;
+}
+.password-field .field input:not([type='range']):not([type='checkbox']):not([type='file']) {
+  padding-right: 52px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+}
+.password-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: calc(var(--space-1) * -1);
+}
+.password-hints span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.password-hints span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a4c51;
+  transition: background-color 0.15s ease;
+}
+.password-hints span.met {
+  color: var(--green);
+}
+.password-hints span.met::before {
+  background: var(--green);
+}
+.danger-callout {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid rgba(243, 160, 160, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(243, 160, 160, 0.08);
+  color: var(--danger);
+}
+.danger-callout > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.danger-callout strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+}
+.danger-callout ul {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: #e6c3c3;
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  list-style: disc;
+}
+.modal .button.danger-filled,
+.button.danger-filled {
+  border: 0;
+  background: var(--danger-strong);
+  color: #fff;
+}
+.modal .button.danger-filled:hover:not(:disabled) {
+  background: #f0645c;
+}
+.settings-list > .setting-row {
+  min-height: 64px;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+.settings-list > .setting-row + .setting-row {
+  border-top: 1px solid var(--line);
+}
+.settings-list > label.setting-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.storage-meter.settings-list {
+  padding: var(--space-4);
+}
+.settings-section > h3 + .settings-list,
+.settings-section > h3 + .profile-card {
+  margin-top: var(--space-2);
+}
+
+/* One page background, painted once on <html>. Page wrappers stay transparent:
+ * stacked backgrounds render as different tones on wide-gamut displays. */
+html {
+  background: var(--background);
+}
+body,
+#root,
+.app-header,
+.home-layout,
+.loading-page {
+  background: transparent;
+}
+.app-header {
+  border-bottom: 1px solid var(--line);
+}

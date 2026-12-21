@@ -1,0 +1,73 @@
+.room-options {
+  position: relative;
+}
+.options-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 12;
+  width: 210px;
+  background: #202125;
+  border: 1px solid #3b3d41;
+  border-radius: var(--radius-sm);
+  padding: 5px;
+  box-shadow: 0 14px 35px #0009;
+}
+.options-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 11px;
+  padding: 11px;
+  min-height: 42px;
+  text-align: left;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.options-menu button:hover:not(:disabled) {
+  background: #303236;
+}
+.options-menu button.danger-action {
+  color: var(--danger);
+}
+.invite-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 16px 0 18px;
+}
+.invite-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+  padding: 12px;
+  background: #1a1b1e;
+  border: 1px solid #37393d;
+  border-radius: var(--radius-sm);
+  color: #e4e4e5;
+}
+.invite-option.chosen {
+  border-color: #b9798f;
+  background: #2c1b24;
+  color: var(--accent);
+}
+.invite-option span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.invite-option strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+.invite-option small {
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+.invite-copy-label input {
+  font-size: var(--text-xs) !important;
+}

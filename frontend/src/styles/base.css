@@ -1,0 +1,176 @@
+:root {
+  /* Design conventions: see docs/DESIGN.md. Use these tokens, not raw values. */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  --text-3xl: 34px;
+  --text-display: clamp(44px, 6vw, 80px);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+  --leading-tight: 1.25;
+  --leading-body: 1.5;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --control-sm: 36px;
+  --control-md: 44px;
+  --control-lg: 52px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  font-family: var(--font-ui);
+  color: #f3f2ef;
+  background: #0d0e10;
+  color-scheme: dark;
+  font-synthesis: none;
+  --background: #0d0e10;
+  --surface-1: #141518;
+  --surface-2: #1c1d20;
+  --surface-3: #232428;
+  --surface: #17181b;
+  --surface-raised: #222327;
+  --line: #303236;
+  --ink: #f3f2ef;
+  --muted: #a8a9ae;
+  --accent: #f4a6c4;
+  --accent-ink: #2b1320;
+  --green: #86c7a3;
+  --danger: #f3a0a0;
+  --danger-strong: #e5534b;
+  --pink: #f4a6c4;
+  --pink-strong: #ec7aa8;
+  --pink-soft: rgba(244, 166, 196, 0.14);
+  --pink-line: rgba(244, 166, 196, 0.38);
+  --pink-ink: #2b1320;
+  --gold-soft: rgba(244, 166, 196, 0.13);
+  --glass: rgba(22, 23, 26, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.09);
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 18px;
+  --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  /* Kept for shared control components. */
+  --rose: var(--accent);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+html,
+body {
+  /* Keep the page's background visible during mobile overscroll. */
+  overscroll-behavior-y: none;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.42;
+}
+button,
+input,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-weight: var(--weight-strong);
+}
+p {
+  line-height: 1.55;
+}
+small,
+.muted {
+  color: var(--muted);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #7a4a5e;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: radial-gradient(circle at 70% 80%, rgba(236, 122, 168, 0.32), transparent 60%), #2a1922;
+}
+.brand-name em {
+  font-style: normal;
+  color: var(--pink);
+}
+.brand-icon svg {
+  margin-left: 2px;
+}
+.brand-button {
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}

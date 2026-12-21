@@ -1,0 +1,135 @@
+.app-header {
+  height: 66px;
+  padding: 0 clamp(19px, 4vw, 56px);
+  border-bottom: 1px solid #282a2e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-divider {
+  height: 25px;
+  width: 1px;
+  background: var(--line);
+  margin-right: 3px;
+}
+.header-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #3a2230;
+  border: 1px solid #7a4a5e;
+  color: #f7c6d9;
+  font-weight: var(--weight-strong);
+  font-size: var(--text-md);
+  flex-shrink: 0;
+}
+.avatar.partner {
+  background: #292c31;
+  border-color: #484d54;
+  color: #d2d4d9;
+}
+.online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  background: var(--green);
+  border: 2px solid #111214;
+  border-radius: 50%;
+}
+.room-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  height: 100dvh;
+  background: #060708;
+}
+.room-top {
+  flex-shrink: 0;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 9px 22px;
+  background: #101113;
+  border-bottom: 1px solid #242528;
+  z-index: 5;
+}
+.room-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.room-title-text {
+  min-width: 0;
+}
+.room-title-text h1 {
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.room-title-text p {
+  font-size: var(--text-xs);
+  color: #a4a5a9;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+.room-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: end;
+}
+.presence-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aaaeb3;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.presence-avatars {
+  display: flex;
+  align-items: center;
+}
+.presence-avatars .avatar {
+  width: 29px;
+  height: 29px;
+  font-size: var(--text-xs);
+}
+.presence-avatars .avatar + .avatar {
+  margin-left: -5px;
+  box-shadow: -2px 0 0 #101113;
+}
+.presence-status.both-ready {
+  color: var(--green);
+}
+.cinema-main {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  position: relative;
+}
