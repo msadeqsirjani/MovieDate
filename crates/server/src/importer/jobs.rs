@@ -153,3 +153,25 @@ pub async fn cancel(
     }
     Ok(Json(job(&app, &user.id, &id).await?))
 }
+
+/// Remove a finished import from the list. Active imports must be cancelled first.
+pub async fn dismiss(
+    State(app): State<App>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    let user = auth::user(&app, &headers).await?;
+    let _guard = app.import_lock.lock().await;
+    let removed = sqlx::query(
+        "DELETE FROM jobs WHERE id=? AND owner=? AND stage IN ('failed','cancelled','ready')",
+    )
+    .bind(&id)
+    .bind(&user.id)
+    .execute(&app.db)
+    .await?;
+    if removed.rows_affected() == 0 {
+        job(&app, &user.id, &id).await?;
+        return Err(ApiError::conflict("Cancel the import before removing it."));
+    }
+    Ok(StatusCode::NO_CONTENT)
+}

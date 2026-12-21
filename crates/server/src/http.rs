@@ -141,7 +141,10 @@ pub fn router(app: App) -> Router {
         .route("/media/uploads", post(importer::create_upload))
         .route("/media/imports", post(importer::create_import))
         .route("/jobs", get(importer::list))
-        .route("/jobs/{id}", get(importer::get_job))
+        .route(
+            "/jobs/{id}",
+            get(importer::get_job).delete(importer::dismiss),
+        )
         .route(
             "/jobs/{id}/upload",
             put(importer::upload)

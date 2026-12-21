@@ -35,11 +35,23 @@ export function createImportController(
   let xhr: XMLHttpRequest | undefined;
   let generation = 0;
 
+  const seenActive = new Set<string>();
+  const cleared = new Set<string>();
+  const stale = (job: Job) => ['failed', 'cancelled'].includes(job.stage) && !seenActive.has(job.id);
+
   createEffect(() => {
     const optimistic = local();
-    const merged = serverJobs().map((job) =>
-      optimistic?.id === job.id ? mergeJob(job, optimistic) : { ...job },
-    );
+    if (optimistic) seenActive.add(optimistic.id);
+    for (const job of serverJobs()) {
+      if (activeJob(job)) seenActive.add(job.id);
+      else if (stale(job) && !cleared.has(job.id)) {
+        cleared.add(job.id);
+        void api(`/jobs/${job.id}`, 'DELETE').catch(() => undefined);
+      }
+    }
+    const merged = serverJobs()
+      .filter((job) => !stale(job))
+      .map((job) => (optimistic?.id === job.id ? mergeJob(job, optimistic) : { ...job }));
     if (optimistic && !merged.some((job) => job.id === optimistic.id)) merged.unshift({ ...optimistic });
     setVisible('jobs', reconcile(merged));
     if (!busy() && optimistic && serverJobs().some((job) => job.id === optimistic.id && !activeJob(job))) {
@@ -172,6 +184,16 @@ export function createImportController(
     }
   }
 
+  async function dismiss(id: string) {
+    try {
+      await api(`/jobs/${id}`, 'DELETE');
+      if (local()?.id === id) setLocal(undefined);
+      await refresh();
+    } catch (error) {
+      notify(errorText(error));
+    }
+  }
+
   function reset() {
     generation++;
     xhr?.abort();
@@ -183,7 +205,7 @@ export function createImportController(
     if (local()?.media_id === id) setLocal(undefined);
   }
   onCleanup(reset);
-  return { jobs, current, active, resumeAvailable, upload, importUrl, cancel, reset, forgetMedia };
+  return { jobs, current, active, resumeAvailable, upload, importUrl, cancel, dismiss, reset, forgetMedia };
 }
 
 export type ImportController = ReturnType<typeof createImportController>;

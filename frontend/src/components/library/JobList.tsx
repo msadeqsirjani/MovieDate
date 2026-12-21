@@ -71,6 +71,16 @@ export function JobList(props: { imports: ImportController }) {
                   <small class="job-error">{job.error}</small>
                 </Show>
               </span>
+              <Show when={!activeJob(job) && job.id !== 'pending-import'}>
+                <button
+                  class="row-icon"
+                  title="Remove from list"
+                  aria-label={`Remove ${job.title} from list`}
+                  onClick={() => props.imports.dismiss(job.id)}
+                >
+                  <X size={17} />
+                </button>
+              </Show>
               <Show when={activeJob(job) && job.id !== 'pending-import'}>
                 <button
                   class="row-icon"
