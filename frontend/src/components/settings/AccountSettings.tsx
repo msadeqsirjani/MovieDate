@@ -1,41 +1,8 @@
 import { createSignal, Show } from 'solid-js';
-import { ChevronRight, Eye, EyeOff, KeyRound, LogOut, Trash2, TriangleAlert } from 'lucide-solid';
+import { ChevronRight, KeyRound, LogOut, Trash2, TriangleAlert } from 'lucide-solid';
 import { api, errorText, User } from '../../api';
 import { Avatar } from '../Brand';
-import { Field, Modal } from '../Modal';
-
-function PasswordField(props: {
-  label: string;
-  value: string;
-  onInput: (value: string) => void;
-  autocomplete: string;
-  autofocus?: boolean;
-}) {
-  const [visible, setVisible] = createSignal(false);
-  return (
-    <div class="password-field">
-      <Field
-        label={props.label}
-        type={visible() ? 'text' : 'password'}
-        autocomplete={props.autocomplete}
-        autofocus={props.autofocus}
-        required
-        value={props.value}
-        onInput={(event) => props.onInput(event.currentTarget.value)}
-      />
-      <button
-        type="button"
-        class="row-icon password-toggle"
-        aria-label={visible() ? `Hide ${props.label.toLowerCase()}` : `Show ${props.label.toLowerCase()}`}
-        onClick={() => setVisible(!visible())}
-      >
-        <Show when={visible()} fallback={<Eye size={18} />}>
-          <EyeOff size={18} />
-        </Show>
-      </button>
-    </div>
-  );
-}
+import { Modal, PasswordField } from '../Modal';
 
 export function AccountSettings(props: { user?: User; signOut: () => void; deleted: () => void }) {
   const [dialog, setDialog] = createSignal<'password' | 'delete'>();

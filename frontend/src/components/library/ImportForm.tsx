@@ -2,6 +2,7 @@ import { Show, createSignal } from 'solid-js';
 import { Link, Upload } from 'lucide-solid';
 import { ImportController } from '../../state/imports';
 import { JobList } from './JobList';
+import { Field } from '../Modal';
 
 export function ImportForm(props: { imports: ImportController }) {
   const [linkOpen, setLinkOpen] = createSignal(false);
@@ -70,28 +71,24 @@ export function ImportForm(props: { imports: ImportController }) {
         onChange={(e) => upload(e.currentTarget.files?.[0])}
       />
       <Show when={linkOpen()}>
-        <form class="url-form" onSubmit={importUrl}>
-          <label class="sr-only" for="url">
-            Media URL
-          </label>
-          <input
-            id="url"
+        <form class="url-form stack-form" onSubmit={importUrl}>
+          <Field
+            label="Media URL"
             type="url"
             required
-            placeholder="https://…/movie.mp4"
             value={url()}
             onInput={(e) => setUrl(e.currentTarget.value)}
             disabled={active()}
           />
-          <input
+          <Field
+            label="Title (optional)"
             aria-label="Optional movie title"
-            placeholder="Title (optional)"
             value={urlTitle()}
             onInput={(e) => setUrlTitle(e.currentTarget.value)}
             disabled={active()}
           />
-          <button class="tonal-button" disabled={active()}>
-            Import movie
+          <button class="button primary form-submit" disabled={active() || !url().trim()}>
+            <Link size={18} /> Import movie
           </button>
         </form>
       </Show>

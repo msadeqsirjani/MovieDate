@@ -1,5 +1,5 @@
-import { onCleanup, onMount, JSX, Show, splitProps } from 'solid-js';
-import { X } from 'lucide-solid';
+import { createSignal, onCleanup, onMount, JSX, Show, splitProps } from 'solid-js';
+import { Eye, EyeOff, X } from 'lucide-solid';
 
 export function Modal(props: {
   title: string;
@@ -53,5 +53,41 @@ export function Field(
       <span class="field-label">{local.label}</span>
       {local.children}
     </label>
+  );
+}
+
+export function PasswordField(props: {
+  label: string;
+  value: string;
+  onInput: (value: string) => void;
+  autocomplete: string;
+  autofocus?: boolean;
+  minLength?: number;
+  placeholder?: string;
+}) {
+  const [visible, setVisible] = createSignal(false);
+  return (
+    <div class="password-field">
+      <Field
+        label={props.label}
+        type={visible() ? 'text' : 'password'}
+        autocomplete={props.autocomplete}
+        autofocus={props.autofocus}
+        minLength={props.minLength}
+        required
+        value={props.value}
+        onInput={(event) => props.onInput(event.currentTarget.value)}
+      />
+      <button
+        type="button"
+        class="row-icon password-toggle"
+        aria-label={visible() ? `Hide ${props.label.toLowerCase()}` : `Show ${props.label.toLowerCase()}`}
+        onClick={() => setVisible(!visible())}
+      >
+        <Show when={visible()} fallback={<Eye size={18} />}>
+          <EyeOff size={18} />
+        </Show>
+      </button>
+    </div>
   );
 }

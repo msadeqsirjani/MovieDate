@@ -2,6 +2,7 @@ import { Show, createSignal } from 'solid-js';
 import { Heart, LoaderCircle } from 'lucide-solid';
 import { api, errorText, User } from '../api';
 import { Brand } from '../components/Brand';
+import { Field, PasswordField } from '../components/Modal';
 import cinemaImage from '../assets/cinema.webp';
 
 export function AuthPage(props: { done: (user: User) => void; invite: boolean }) {
@@ -54,48 +55,37 @@ export function AuthPage(props: { done: (user: User) => void; invite: boolean })
             </p>
           </Show>
           <h2>{register() ? 'Create your account' : 'Welcome back'}</h2>
-          <form class="auth-form" onSubmit={submit}>
-            <label>
-              Username
-              <input
-                required
-                autocomplete="username"
-                value={name()}
-                onInput={(e) => setName(e.currentTarget.value)}
-                minLength={2}
-                maxLength={40}
-              />
-            </label>
-            <label>
-              Password
-              <input
-                required
-                type="password"
-                autocomplete={register() ? 'new-password' : 'current-password'}
-                placeholder={register() ? 'At least 8 characters' : undefined}
-                value={password()}
-                onInput={(e) => setPassword(e.currentTarget.value)}
-                minLength={register() ? 8 : 1}
-              />
-            </label>
+          <form class="auth-form stack-form" onSubmit={submit}>
+            <Field
+              label="Username"
+              required
+              autocomplete="username"
+              value={name()}
+              onInput={(e) => setName(e.currentTarget.value)}
+              minLength={2}
+              maxLength={40}
+            />
+            <PasswordField
+              label="Password"
+              autocomplete={register() ? 'new-password' : 'current-password'}
+              value={password()}
+              onInput={setPassword}
+              minLength={register() ? 8 : 1}
+            />
             <Show when={register()}>
-              <label>
-                <span>
-                  Registration code <small>(if required)</small>
-                </span>
-                <input
-                  value={code()}
-                  onInput={(e) => setCode(e.currentTarget.value)}
-                  placeholder="Ask your host"
-                />
-              </label>
+              <p class="field-hint">Use at least 8 characters.</p>
+              <Field
+                label="Registration code (if required)"
+                value={code()}
+                onInput={(e) => setCode(e.currentTarget.value)}
+              />
             </Show>
             <Show when={error()}>
               <p role="alert" class="form-error">
                 {error()}
               </p>
             </Show>
-            <button class="button primary wide" disabled={busy()}>
+            <button class="button primary form-submit" disabled={busy()}>
               {busy() ? <LoaderCircle class="spin" size={18} /> : register() ? 'Create account' : 'Sign in'}
             </button>
           </form>

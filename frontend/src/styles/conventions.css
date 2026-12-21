@@ -456,3 +456,30 @@ body,
 .app-header {
   border-bottom: 1px solid var(--line);
 }
+
+/* Forms with several fields: stacked fields, full-width primary button below.
+ * Single-field forms use an inline pill input with a round action instead, and
+ * dialogs put Cancel and the action together on the right. */
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.stack-form .form-submit,
+.form-submit {
+  width: 100%;
+  min-height: var(--control-lg);
+  margin-top: var(--space-1);
+  font-size: var(--text-md);
+}
+.field-hint {
+  margin: calc(var(--space-1) * -1) 0 0 var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.url-form {
+  margin-top: var(--space-4);
+}
+.auth-form .field input:not([type='range']):not([type='checkbox']):not([type='file']) {
+  background: var(--surface-1);
+}
