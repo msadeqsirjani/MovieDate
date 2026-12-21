@@ -1,6 +1,7 @@
 import { render } from 'solid-js/web';
 import { App } from './App';
 import { registerOfflineShell } from './components/settings/InstallApp';
+import { installTooltips } from './lib/tooltip';
 import 'virtual:uno.css';
 import './styles/base.css';
 import './styles/forms.css';
@@ -27,3 +28,4 @@ import './styles/conventions.css';
 
 render(() => <App />, document.getElementById('root')!);
 registerOfflineShell();
+installTooltips();
