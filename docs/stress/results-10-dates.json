@@ -1,0 +1,62 @@
+{
+  "scenario": {
+    "dates": 10,
+    "viewers": 20,
+    "streams": 10,
+    "streamMbps": 4,
+    "durationSeconds": 60,
+    "workerThreads": 3
+  },
+  "sockets": {
+    "open": 20,
+    "total": 20,
+    "connectMs": 116
+  },
+  "server": {
+    "idleRssMb": 5.6,
+    "peakRssMb": 40.1,
+    "afterRssMb": 40.1,
+    "avgCpuPercent": 6.5,
+    "peakCpuPercent": 26.2,
+    "peakOpenFiles": 65
+  },
+  "latencyMs": {
+    "websocketRoundTrip": {
+      "count": 580,
+      "p50": 3.3,
+      "p95": 60.1,
+      "p99": 112.9,
+      "max": 113.8
+    },
+    "commandAck": {
+      "count": 77,
+      "p50": 4.6,
+      "p95": 63.6,
+      "p99": 66.1,
+      "max": 66.1
+    },
+    "chatDelivery": {
+      "count": 92,
+      "p50": 9.5,
+      "p95": 41.9,
+      "p99": 63.4,
+      "max": 63.4
+    },
+    "httpApi": {
+      "count": 1124,
+      "p50": 3.3,
+      "p95": 8.5,
+      "p99": 35,
+      "max": 87.1
+    },
+    "testClientEventLoopLag": {
+      "count": 1782,
+      "p50": 0.4,
+      "p95": 1.4,
+      "p99": 22.2,
+      "max": 108
+    }
+  },
+  "streamedMbps": 40,
+  "errors": {}
+}
