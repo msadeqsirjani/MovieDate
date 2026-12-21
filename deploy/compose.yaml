@@ -1,0 +1,45 @@
+services:
+  moviedate:
+    cpus: 0.9
+    mem_limit: 410m
+    memswap_limit: 410m
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      MOVIEDATE_ORIGIN: https://${MOVIEDATE_DOMAIN:?Set your domain}
+      MOVIEDATE_EXTRA_ORIGINS: ${MOVIEDATE_EXTRA_ORIGINS:-}
+      MOVIEDATE_REGISTRATION_CODE: ${MOVIEDATE_REGISTRATION_CODE:?Set a private registration code}
+      MOVIEDATE_MAX_BYTES: ${MOVIEDATE_MAX_BYTES:-10737418240}
+      MOVIEDATE_QUOTA_BYTES: ${MOVIEDATE_QUOTA_BYTES:-32212254720}
+      MOVIEDATE_WORKERS: ${MOVIEDATE_WORKERS:-1}
+    volumes:
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+  caddy:
+    image: caddy:2-alpine
+    cpus: 0.1
+    mem_limit: 64m
+    memswap_limit: 64m
+    environment:
+      MOVIEDATE_DOMAIN: ${MOVIEDATE_DOMAIN:?Set your domain}
+      GOMAXPROCS: "1"
+      GOMEMLIMIT: 40MiB
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - moviedate
+    restart: unless-stopped
+volumes:
+  data:
+  caddy_data:
+  caddy_config:
