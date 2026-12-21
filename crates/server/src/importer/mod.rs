@@ -1,5 +1,6 @@
 mod download;
 mod jobs;
+mod page;
 mod persist;
 mod prepare;
 mod probe;

@@ -19,10 +19,8 @@ export function ImportForm(props: { imports: ImportController }) {
   }
   async function importUrl(event: SubmitEvent) {
     event.preventDefault();
-    if (await props.imports.importUrl(url(), urlTitle() || undefined)) {
-      setUrl('');
-      setUrlTitle('');
-    }
+    // Keep the link so a failed import can be retried or corrected.
+    await props.imports.importUrl(url(), urlTitle() || undefined);
   }
   return (
     <section
@@ -80,6 +78,7 @@ export function ImportForm(props: { imports: ImportController }) {
             onInput={(e) => setUrl(e.currentTarget.value)}
             disabled={active()}
           />
+          <p class="field-hint">A video file link, or a page on YouTube, Vimeo and other video sites.</p>
           <Field
             label="Title (optional)"
             aria-label="Optional movie title"

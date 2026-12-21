@@ -39,26 +39,41 @@ pub(super) fn validate_url(url: &Url) -> anyhow::Result<()> {
     }
     Ok(())
 }
+/// Resolve the URL's host and require every address to be public.
+pub(super) async fn public_addresses(url: &Url) -> anyhow::Result<Vec<std::net::SocketAddr>> {
+    validate_url(url)?;
+    let host = url
+        .host_str()
+        .ok_or_else(|| anyhow!("URL must have a host"))?
+        .trim_matches(['[', ']']);
+    let port = url.port_or_known_default().unwrap_or(443);
+    let addresses = tokio::time::timeout(
+        Duration::from_secs(10),
+        tokio::net::lookup_host((host, port)),
+    )
+    .await
+    .map_err(|_| anyhow!("URL DNS lookup timed out"))?
+    .map_err(|_| anyhow!("URL host could not be resolved"))?
+    .collect::<Vec<_>>();
+    if addresses.is_empty() || addresses.iter().any(|address| !public_ip(address.ip())) {
+        bail!("URL resolves to a private or restricted network");
+    }
+    Ok(addresses)
+}
+
 pub(super) async fn fetch(mut url: Url) -> anyhow::Result<reqwest::Response> {
     for _ in 0..=5 {
-        validate_url(&url)?;
+        let addresses = public_addresses(&url).await?;
         let host = url
             .host_str()
             .ok_or_else(|| anyhow!("URL must have a host"))?
             .trim_matches(['[', ']']);
-        let port = url.port_or_known_default().unwrap_or(443);
-        let addresses = tokio::time::timeout(
-            Duration::from_secs(10),
-            tokio::net::lookup_host((host, port)),
-        )
-        .await
-        .map_err(|_| anyhow!("URL DNS lookup timed out"))?
-        .map_err(|_| anyhow!("URL host could not be resolved"))?
-        .collect::<Vec<_>>();
-        if addresses.is_empty() || addresses.iter().any(|address| !public_ip(address.ip())) {
-            bail!("URL resolves to a private or restricted network");
-        }
         let client = reqwest::Client::builder()
+            .user_agent(concat!(
+                "MovieDate/",
+                env!("CARGO_PKG_VERSION"),
+                " (self-hosted media importer)"
+            ))
             .redirect(Policy::none())
             .no_proxy()
             .connect_timeout(Duration::from_secs(10))
